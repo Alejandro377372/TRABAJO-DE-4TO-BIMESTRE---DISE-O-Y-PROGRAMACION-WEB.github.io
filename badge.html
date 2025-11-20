@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Badge (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --muted:#6c757d; --brand:#0b6b31; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:var(--muted); }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+
+    /* badge demo helpers */
+    .demo-row > * { margin-right:.5rem; margin-bottom:.5rem; }
+    .badge-dot { width:10px; height:10px; display:inline-block; border-radius:50%; }
+    .position-badge { position:relative; }
+    .position-badge .badge-pos {
+      position:absolute; top:-6px; right:-6px; transform:translate(50%,-50%);
+      font-size:0.65rem; padding:.25rem .4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Badge</h3>
+        <small>Uso y patrones de badges en Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-4">
+      <p class="label-muted">Los <strong>badges</strong> sirven para mostrar contadores, estados o etiquetas pequeñas. A continuación ejemplos prácticos y patrones de uso.</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Badges básicos</h6>
+      <div class="example-box">
+        <div class="demo-row">
+          <span class="badge bg-primary">Primary</span>
+          <span class="badge bg-secondary">Secondary</span>
+          <span class="badge bg-success">Success</span>
+          <span class="badge bg-danger">Danger</span>
+          <span class="badge bg-warning text-dark">Warning</span>
+          <span class="badge bg-info text-dark">Info</span>
+          <span class="badge bg-light text-dark">Light</span>
+          <span class="badge bg-dark">Dark</span>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;span class="badge bg-primary"&gt;Primary&lt;/span&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Pill badges (redondeados)</h6>
+      <div class="example-box">
+        <div class="demo-row">
+          <span class="badge rounded-pill bg-primary">Nuevo</span>
+          <span class="badge rounded-pill bg-success">Activo</span>
+          <span class="badge rounded-pill bg-danger">Alerta</span>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;span class="badge rounded-pill bg-success"&gt;Activo&lt;/span&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Badges dentro de botones</h6>
+      <div class="example-box">
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-primary position-badge">
+            Mensajes
+            <span class="badge bg-danger badge-pos">3</span>
+          </button>
+
+          <button class="btn btn-outline-secondary position-badge">
+            Notificaciones
+            <span class="badge bg-warning text-dark badge-pos">9+</span>
+          </button>
+
+          <a class="btn btn-success position-badge" href="#" role="button">
+            Descargas
+            <span class="badge bg-light text-dark badge-pos">12</span>
+          </a>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;button class="btn position-badge"&gt;Acciones &lt;span class="badge badge-pos"&gt;4&lt;/span&gt;&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Badges como enlaces y accesibilidad</h6>
+      <div class="example-box">
+        <div class="demo-row">
+          <a href="#" class="badge bg-primary text-decoration-none">Link badge</a>
+          <a href="#" class="badge bg-secondary">Otro link</a>
+        </div>
+        <p class="label-muted small mt-2">Para lectores de pantalla añade atributos aria-label cuando el badge muestra un contador dinámico.</p>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;a href="#" class="badge bg-primary" aria-label="Descargas: 12"&gt;12&lt;/a&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">5) Badges en listas y navs</h6>
+      <div class="example-box">
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            Mensajes
+            <span class="badge bg-primary rounded-pill">4</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            Tareas
+            <span class="badge bg-success rounded-pill">8</span>
+          </li>
+        </ul>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;li class="list-group-item d-flex justify-content-between"&gt;Tarea &lt;span class="badge rounded-pill bg-success"&gt;8&lt;/span&gt;&lt;/li&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">6) Indicadores pequeños (dot badges)</h6>
+      <div class="example-box">
+        <div class="d-flex gap-3 align-items-center">
+          <div class="position-relative">
+            <i class="bi bi-envelope fs-3"></i>
+            <span class="badge bg-danger rounded-pill" style="position:absolute; top:0; right:0; transform:translate(50%,-50%); width:10px; height:10px; padding:0; border-radius:50%"></span>
+          </div>
+
+          <div class="position-relative">
+            <i class="bi bi-person fs-3"></i>
+            <span class="badge bg-success rounded-pill" style="position:absolute; top:0; right:0; transform:translate(50%,-50%); width:10px; height:10px; padding:0; border-radius:50%"></span>
+          </div>
+
+          <div>
+            Estado: <span class="badge bg-success">En línea</span>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;span class="badge bg-danger" style="width:10px;height:10px; padding:0; border-radius:50%;"&gt;&lt;/span&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">7) Ejemplo práctico: contador dinámico</h6>
+      <div class="example-box">
+        <div class="d-flex gap-2 align-items-center">
+          <button id="inboxBtn" class="btn btn-primary position-relative">
+            Bandeja
+            <span id="inboxCount" class="badge bg-danger badge-pos">2</span>
+          </button>
+
+          <button id="addMsg" class="btn btn-outline-success btn-sm"><i class="bi bi-plus-lg"></i> Añadir mensaje</button>
+          <button id="clearMsg" class="btn btn-outline-secondary btn-sm">Limpiar</button>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>// JS simple para incrementar/limpiar contador
+document.getElementById('addMsg').addEventListener('click', ...);</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">8) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/components/badge/" target="_blank" rel="noopener">Documentación oficial — Badge</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Badge — Página creada por Alejandro Marcelo Laura Arandia — INCOS - LA PAZ
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // contador dinámico demo
+    (function(){
+      const inboxCount = document.getElementById('inboxCount');
+      const addBtn = document.getElementById('addMsg');
+      const clearBtn = document.getElementById('clearMsg');
+
+      function setCount(n){
+        inboxCount.textContent = n > 99 ? '99+' : n;
+        inboxCount.style.display = n === 0 ? 'none' : 'inline-block';
+        inboxCount.setAttribute('aria-label', 'Mensajes no leídos: ' + n);
+      }
+
+      let count = 2;
+      setCount(count);
+
+      addBtn?.addEventListener('click', function(){
+        count = Math.min(999, count + 1);
+        setCount(count);
+      });
+
+      clearBtn?.addEventListener('click', function(){
+        count = 0;
+        setCount(count);
+      });
+    })();
+  </script>
+</body>
+</html>

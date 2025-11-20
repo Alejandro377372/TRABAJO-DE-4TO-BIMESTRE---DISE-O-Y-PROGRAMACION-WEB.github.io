@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Collapse (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --muted:#6c757d; --brand:#0b6b31; --card-radius:10px; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:var(--muted); }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+    .controls .btn { min-width:110px; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Collapse</h3>
+        <small>Ejemplos y prácticas con Collapse / Accordion en Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-4">
+      <p class="label-muted">Uso de <strong>Collapse</strong> para ocultar/mostrar secciones, crear acordeones y controlar el estado mediante JavaScript.</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Collapse básico</h6>
+      <div class="example-box">
+        <p>
+          <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+            Alternar contenido
+          </a>
+          <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+            Alternar (botón)
+          </button>
+        </p>
+
+        <div class="collapse" id="collapseExample">
+          <div class="card card-body mt-2">
+            Contenido ocultable con .collapse — útil para mostrar información adicional sin recargar.
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;a data-bs-toggle="collapse" href="#collapseExample"&gt;Alternar&lt;/a&gt;
+&lt;div class="collapse" id="collapseExample"&gt;...&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Accordion (colapso mutuamente exclusivo)</h6>
+      <div class="example-box">
+        <div class="accordion" id="accordionExample">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Pregunta 1
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                Respuesta a la pregunta 1. El acordeón cierra las otras secciones automáticamente por data-bs-parent.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                Pregunta 2
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                Respuesta a la pregunta 2.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                Pregunta 3
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                Respuesta a la pregunta 3.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="accordion" id="accordionExample"&gt;...&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Múltiples targets / control programático</h6>
+      <div class="example-box">
+        <div class="mb-2">
+          <button id="openAll" class="btn btn-sm btn-outline-success">Abrir todo</button>
+          <button id="closeAll" class="btn btn-sm btn-outline-danger">Cerrar todo</button>
+          <button id="togglePanel2" class="btn btn-sm btn-primary">Toggle Panel 2</button>
+        </div>
+
+        <div class="mt-3">
+          <div class="collapse show mb-2" id="panel1"><div class="card card-body">Panel 1</div></div>
+          <div class="collapse" id="panel2"><div class="card card-body">Panel 2</div></div>
+          <div class="collapse" id="panel3"><div class="card card-body">Panel 3</div></div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>// JS: usar bootstrap.Collapse para controlar desde código
+const c = new bootstrap.Collapse(element);</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Collapse dentro de tarjetas y transiciones</h6>
+      <div class="example-box">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <strong>Sección con collapse</strong>
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#cardCollapse" aria-expanded="false" aria-controls="cardCollapse">
+              Mostrar / Ocultar
+            </button>
+          </div>
+          <div class="collapse" id="cardCollapse">
+            <div class="card-body">
+              Contenido dentro de la tarjeta que se muestra/oculta con una transición suave.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="collapse" id="cardCollapse"&gt;...&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">5) Accesibilidad y eventos</h6>
+      <div class="example-box">
+        <p class="mb-2">Se puede escuchar eventos de collapse para ejecutar lógica adicional.</p>
+        <div class="collapse" id="eventsCollapse">
+          <div class="card card-body">Observa la consola cuando se abra o cierre este panel.</div>
+        </div>
+        <p class="mt-2">
+          <a class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" href="#eventsCollapse" role="button">Alternar con eventos</a>
+        </p>
+      </div>
+
+      <pre class="code-snippet"><code>element.addEventListener('show.bs.collapse', ()=>{ ... });
+element.addEventListener('hide.bs.collapse', ()=>{ ... });</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">6) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/components/collapse/" target="_blank" rel="noopener">Documentación oficial — Collapse</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Collapse — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Programmatic control demo
+    (function(){
+      // obtener instancias
+      const panel1 = new bootstrap.Collapse(document.getElementById('panel1'), { toggle:false });
+      const panel2 = new bootstrap.Collapse(document.getElementById('panel2'), { toggle:false });
+      const panel3 = new bootstrap.Collapse(document.getElementById('panel3'), { toggle:false });
+
+      document.getElementById('openAll')?.addEventListener('click', ()=> {
+        panel1.show(); panel2.show(); panel3.show();
+      });
+
+      document.getElementById('closeAll')?.addEventListener('click', ()=> {
+        panel1.hide(); panel2.hide(); panel3.hide();
+      });
+
+      document.getElementById('togglePanel2')?.addEventListener('click', ()=> {
+        // toggle manual
+        const el = document.getElementById('panel2');
+        const bs = bootstrap.Collapse.getOrCreateInstance(el);
+        bs.toggle();
+      });
+
+      // eventos de ejemplo
+      const eventsCollapse = document.getElementById('eventsCollapse');
+      eventsCollapse?.addEventListener('show.bs.collapse', ()=> console.log('eventsCollapse: show'));
+      eventsCollapse?.addEventListener('shown.bs.collapse', ()=> console.log('eventsCollapse: shown'));
+      eventsCollapse?.addEventListener('hide.bs.collapse', ()=> console.log('eventsCollapse: hide'));
+      eventsCollapse?.addEventListener('hidden.bs.collapse', ()=> console.log('eventsCollapse: hidden'));
+    })();
+  </script>
+</body>
+</html>

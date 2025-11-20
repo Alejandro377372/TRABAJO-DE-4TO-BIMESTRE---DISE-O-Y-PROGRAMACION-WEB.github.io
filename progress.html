@@ -1,0 +1,185 @@
+// ...existing code...
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Progress (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --muted:#6c757d; --brand:#0b6b31; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:var(--muted); }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+
+    .progress-label { font-weight:600; margin-bottom:.5rem; }
+    .controls .btn { min-width:110px; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Progress</h3>
+        <small>Componentes de progreso en Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-4">
+      <p class="label-muted">Demostración de barras de progreso: básicas, striped, animadas, multibarra, tamaños, estados contextuales y control mediante JavaScript.</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Básica / Striped / Animada</h6>
+      <div class="example-box">
+        <div class="mb-3">
+          <div class="progress" style="height: .8rem;">
+            <div class="progress-bar" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="progress" style="height: .8rem;">
+            <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 60%;" aria-valuenow="60"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="progress" style="height: .8rem;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 30%;" aria-valuenow="30"></div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="progress"&gt;&lt;div class="progress-bar" style="width:45%"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="progress-bar progress-bar-striped progress-bar-animated"&gt;...&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Colores contextuales y múltiple</h6>
+      <div class="example-box">
+        <div class="mb-3">
+          <div class="progress" style="height:.9rem;">
+            <div class="progress-bar bg-info" style="width: 25%"></div>
+            <div class="progress-bar bg-warning" style="width: 35%"></div>
+            <div class="progress-bar bg-danger" style="width: 15%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="progress" style="height:1rem;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 70%"></div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="progress"&gt;
+  &lt;div class="progress-bar bg-info" style="width:25%"&gt;&lt;/div&gt;
+  &lt;div class="progress-bar bg-warning" style="width:35%"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Tamaños y label interno</h6>
+      <div class="example-box">
+        <div class="mb-3">
+          <div class="progress" style="height: .5rem;">
+            <div class="progress-bar" style="width: 40%"></div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="progress" style="height: 2rem;">
+            <div class="progress-bar d-flex align-items-center justify-content-center" style="width: 55%;">55%</div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="progress" style="height:2rem;"&gt;
+  &lt;div class="progress-bar"&gt;55%&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Demo interactiva — control por JS</h6>
+      <div class="example-box">
+        <div class="mb-2 progress-label">Progreso actual: <span id="pctLabel">30%</span></div>
+
+        <div class="progress mb-3" style="height:1.25rem;">
+          <div id="jsProgress" class="progress-bar progress-bar-striped bg-primary progress-bar-animated" role="progressbar" style="width:30%" aria-valuenow="30"></div>
+        </div>
+
+        <div class="d-flex gap-2 controls">
+          <button id="decBtn" class="btn btn-sm btn-outline-secondary">-10%</button>
+          <button id="incBtn" class="btn btn-sm btn-primary">+10%</button>
+          <button id="randBtn" class="btn btn-sm btn-warning">Aleatorio</button>
+          <button id="toggleAnim" class="btn btn-sm btn-outline-dark">Toggle anim</button>
+          <button id="resetBtn" class="btn btn-sm btn-outline-danger">Reset</button>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>// JS: controlar barra
+document.getElementById('incBtn').addEventListener('click', ...);</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">5) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/components/progress/" target="_blank" rel="noopener">Documentación oficial — Progress</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Progress — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Control simple de barra de progreso
+    (function(){
+      const bar = document.getElementById('jsProgress');
+      const label = document.getElementById('pctLabel');
+      const inc = document.getElementById('incBtn');
+      const dec = document.getElementById('decBtn');
+      const rand = document.getElementById('randBtn');
+      const toggle = document.getElementById('toggleAnim');
+      const reset = document.getElementById('resetBtn');
+
+      function setPct(n){
+        n = Math.max(0, Math.min(100, n));
+        bar.style.width = n + '%';
+        bar.setAttribute('aria-valuenow', String(n));
+        label.textContent = n + '%';
+      }
+
+      inc?.addEventListener('click', ()=> setPct(parseInt(bar.style.width) + 10 || 10));
+      dec?.addEventListener('click', ()=> setPct((parseInt(bar.style.width) || 0) - 10));
+      rand?.addEventListener('click', ()=> setPct(Math.floor(Math.random()*101)));
+      toggle?.addEventListener('click', ()=> {
+        bar.classList.toggle('progress-bar-animated');
+        bar.classList.toggle('progress-bar-striped');
+      });
+      reset?.addEventListener('click', ()=> setPct(30));
+
+      // inicial
+      setPct(30);
+    })();
+  </script>
+</body>
+</html>
+// ...existing code...

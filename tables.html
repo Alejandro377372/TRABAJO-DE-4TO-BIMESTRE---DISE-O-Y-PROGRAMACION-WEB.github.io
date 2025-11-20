@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Tables (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --brand:#0d6efd; --muted:#6c757d; --card-radius:10px; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:#6b7280; font-size:.95rem; }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+    .table-actions .btn { margin-right:6px; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Tables</h3>
+        <small>Ejemplos y demo interactiva de tablas con Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-4">
+      <p class="label-muted">Demostración de variantes comunes: básica, striped, hover, bordered, small, responsive y con clases contextuales. Incluye búsqueda y agregar fila en demo.</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Tabla básica</h6>
+      <div class="example-box">
+        <table class="table">
+          <thead class="table-light">
+            <tr><th>#</th><th>Nombre</th><th>Rol</th><th>Ciudad</th><th>Acciones</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>Ana Pérez</td><td>Estudiante</td><td>La Paz</td><td class="table-actions"><button class="btn btn-sm btn-outline-primary">Ver</button><button class="btn btn-sm btn-outline-danger">Eliminar</button></td></tr>
+            <tr><th scope="row">2</th><td>Jorge Mamani</td><td>Docente</td><td>El Alto</td><td class="table-actions"><button class="btn btn-sm btn-outline-primary">Ver</button></td></tr>
+            <tr><th scope="row">3</th><td>Lucía Quispe</td><td>Administración</td><td>La Paz</td><td class="table-actions"><button class="btn btn-sm btn-outline-primary">Ver</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="code-snippet"><code>&lt;table class="table"&gt;...&lt;/table&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Striped / Hover / Bordered / Small</h6>
+      <div class="example-box">
+        <div class="mb-3">
+          <table class="table table-striped"><thead><tr><th>#</th><th>Item</th><th>Stock</th></tr></thead><tbody><tr><th scope="row">1</th><td>Cuaderno</td><td>24</td></tr><tr><th scope="row">2</th><td>Lápiz</td><td>120</td></tr></tbody></table>
+        </div>
+
+        <div class="mb-3">
+          <table class="table table-hover"><thead><tr><th>#</th><th>Producto</th><th>Precio</th></tr></thead><tbody><tr><th scope="row">1</th><td>Mochila</td><td>$25</td></tr><tr><th scope="row">2</th><td>Calculadora</td><td>$15</td></tr></tbody></table>
+        </div>
+
+        <div class="mb-3">
+          <table class="table table-bordered table-sm"><thead class="table-light"><tr><th>Id</th><th>Descripción</th></tr></thead><tbody><tr><td>01</td><td>Práctica A</td></tr><tr><td>02</td><td>Práctica B</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;table class="table table-striped"&gt;
+&lt;table class="table table-hover"&gt;
+&lt;table class="table table-bordered table-sm"&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Tabla responsiva</h6>
+      <p class="label-muted">Use <code>.table-responsive</code> para scroll horizontal en pantallas pequeñas.</p>
+      <div class="example-box">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover">
+            <caption>Listado de estudiantes (ejemplo)</caption>
+            <thead class="table-light"><tr><th>#</th><th>Nombre</th><th>Apellido</th><th>Carrera</th><th>Año</th><th>Ciudad</th><th>Contacto</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>Ana</td><td>Pérez</td><td>Informática</td><td>2</td><td>La Paz</td><td>ana@mail.com</td></tr>
+              <tr><th scope="row">2</th><td>Carlos</td><td>Flores</td><td>Administración</td><td>3</td><td>El Alto</td><td>carlos@mail.com</td></tr>
+              <tr><th scope="row">3</th><td>María</td><td>González</td><td>Contabilidad</td><td>1</td><td>La Paz</td><td>maria@mail.com</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <pre class="code-snippet"><code>&lt;div class="table-responsive"&gt;
+  &lt;table class="table"&gt;...&lt;/table&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Clases contextuales y thead / tfoot</h6>
+      <div class="example-box">
+        <table class="table">
+          <thead class="table-dark"><tr><th>Concepto</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr class="table-success"><td>Ingresos</td><td>$3,200</td></tr>
+            <tr class="table-warning"><td>Gastos</td><td>$1,150</td></tr>
+            <tr class="table-danger"><td>Imprevistos</td><td>$200</td></tr>
+          </tbody>
+          <tfoot class="table-light"><tr><td>Total</td><td>$1,850</td></tr></tfoot>
+        </table>
+      </div>
+      <pre class="code-snippet"><code>&lt;tr class="table-success"&gt;...&lt;/tr&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">5) Demo: búsqueda y agregar fila</h6>
+      <div class="example-box">
+        <div class="d-flex justify-content-between mb-2 gap-2">
+          <input id="tblSearch" class="form-control form-control-sm w-auto" placeholder="Buscar..." />
+          <div>
+            <button id="addRow" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i> Agregar fila</button>
+            <button id="clearFilter" class="btn btn-sm btn-outline-secondary">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover" id="demoTable">
+            <thead class="table-light"><tr><th>#</th><th>Nombre</th><th>Rol</th><th>Ciudad</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>Ana Pérez</td><td>Estudiante</td><td>La Paz</td></tr>
+              <tr><th scope="row">2</th><td>Jorge Mamani</td><td>Docente</td><td>El Alto</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <small class="text-muted">Búsqueda simple: filtra filas por texto.</small>
+      </div>
+
+      <pre class="code-snippet"><code>// JS: búsqueda simple y añadir fila demo
+document.getElementById('tblSearch').addEventListener('input', ...);
+</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">6) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/content/tables/" target="_blank" rel="noopener">Documentación oficial — Tables</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Tables — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // búsqueda simple
+    document.getElementById('tblSearch')?.addEventListener('input', function(e){
+      const q = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('#demoTable tbody tr').forEach(tr=>{
+        tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    // limpiar filtro
+    document.getElementById('clearFilter')?.addEventListener('click', function(){
+      const input = document.getElementById('tblSearch');
+      if(input){ input.value=''; input.dispatchEvent(new Event('input')); }
+    });
+
+    // agregar fila demo
+    document.getElementById('addRow')?.addEventListener('click', function(){
+      const tbody = document.querySelector('#demoTable tbody');
+      if(!tbody) return;
+      const next = tbody.querySelectorAll('tr').length + 1;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<th scope="row">${next}</th><td>Nuevo ${next}</td><td>Invitado</td><td>Ciudad</td>`;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>

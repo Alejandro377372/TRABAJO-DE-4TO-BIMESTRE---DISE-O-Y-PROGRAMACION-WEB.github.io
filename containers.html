@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Containers (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --brand:#0d6efd; --muted:#6c757d; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:#6b7280; font-size:.95rem; }
+    .demo-viewport{ background:linear-gradient(180deg, #f8fff8, #eef7ee); border:2px dashed rgba(11,18,32,0.06); padding:1rem; border-radius:8px; min-height:120px; display:flex; align-items:center; justify-content:center; }
+    .demo-inner{ background:rgba(11,18,32,0.03); padding:1rem; border-radius:6px; width:100%; }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Containers</h3>
+        <small>Ejemplos y demo interactiva de .container en Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-4">
+      <p class="label-muted">Los contenedores definen el ancho y el centrado del contenido. Aquí verás .container, .container-fluid y los containers por breakpoint (.container-sm / md / lg / xl / xxl).</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Ejemplos visuales</h6>
+      <div class="example-box">
+        <div class="mb-3">
+          <strong>.container</strong>
+          <div class="demo-viewport mt-2">
+            <div class="container demo-inner">.container — ancho máximo responsivo por breakpoint</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <strong>.container-fluid</strong>
+          <div class="demo-viewport mt-2">
+            <div class="container-fluid demo-inner">.container-fluid — ocupa 100% del ancho</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <strong>Contenedores por breakpoint</strong>
+          <div class="demo-viewport mt-2">
+            <div class="container-sm demo-inner mb-2">.container-sm</div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="container"&gt;...&lt;/div&gt;
+&lt;div class="container-fluid"&gt;...&lt;/div&gt;
+&lt;div class="container-md"&gt;...&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Demo interactiva — cambia el tipo de container</h6>
+      <p class="label-muted">Haz clic en los botones para ver cómo cambia el ancho del contenido dentro del área de demostración.</p>
+
+      <div class="example-box">
+        <div class="mb-3 d-flex flex-wrap gap-2">
+          <button class="btn btn-sm btn-outline-primary js-switch" data-cls="container">container</button>
+          <button class="btn btn-sm btn-outline-primary js-switch" data-cls="container-fluid">container-fluid</button>
+          <button class="btn btn-sm btn-outline-primary js-switch" data-cls="container-sm">container-sm</button>
+          <button class="btn btn-sm btn-outline-primary js-switch" data-cls="container-md">container-md</button>
+          <button class="btn btn-sm btn-outline-primary js-switch" data-cls="container-lg">container-lg</button>
+          <button class="btn btn-sm btn-outline-primary js-switch" data-cls="container-xl">container-xl</button>
+          <button class="btn btn-sm btn-outline-primary js-switch" data-cls="container-xxl">container-xxl</button>
+        </div>
+
+        <div class="demo-viewport" id="demoArea">
+          <div id="demoBox" class="container demo-inner text-center">
+            <strong>Demo:</strong> clase <span id="demoLabel">container</span>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>// ejemplo JS: cambiar la clase del contenedor
+document.querySelectorAll('.js-switch').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    const cls = e.currentTarget.dataset.cls;
+    const box = document.getElementById('demoBox');
+    box.className = cls + ' demo-inner text-center';
+    document.getElementById('demoLabel').innerText = cls;
+  });
+});</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Grid dentro de un container</h6>
+      <p class="label-muted">Ejemplo práctico: columnas responsivas dentro de un .container.</p>
+
+      <div class="example-box">
+        <div class="container bg-white p-3 shadow-sm">
+          <div class="row g-3">
+            <div class="col-12 col-md-6 p-3" style="background:#eef7ee; border-radius:6px;">Columna 1</div>
+            <div class="col-12 col-md-6 p-3" style="background:#eef7ee; border-radius:6px;">Columna 2</div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;...&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;...&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Recomendaciones rápidas</h6>
+      <ul>
+        <li class="label-muted">Usa <strong>.container</strong> para layout centrado y anchos máximos favoritos.</li>
+        <li class="label-muted">Usa <strong>.container-fluid</strong> para secciones a ancho completo (ej. encabezados, footers).</li>
+        <li class="label-muted">Usa contenedores por breakpoint para controlar el punto en el que el contenido se encuadra.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h6 class="mb-2">5) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/layout/containers/" target="_blank" rel="noopener">Documentación oficial — Containers</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Containers — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // demo: cambiar tipo de container en el área de ejemplo
+    document.querySelectorAll('.js-switch').forEach(btn=>{
+      btn.addEventListener('click', function(e){
+        const cls = this.dataset.cls;
+        const box = document.getElementById('demoBox');
+        // restablecer todas las clases de container (mantener demo-inner + text-center)
+        box.className = cls + ' demo-inner text-center';
+        document.getElementById('demoLabel').textContent = cls;
+      });
+    });
+  </script>
+</body>
+</html>

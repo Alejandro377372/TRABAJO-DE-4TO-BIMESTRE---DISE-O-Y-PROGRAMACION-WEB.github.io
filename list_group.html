@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — List Group (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --muted:#6c757d; --brand:#0b6b31; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:var(--muted); }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+
+    /* list group helpers */
+    .list-action .btn { margin-right:.5rem; }
+    .list-sample { min-height:80px; }
+    .badge-pos { margin-left:.5rem; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — List Group</h3>
+        <small>Ejemplos prácticos y demo interactiva de List Groups en Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-3">
+      <p class="label-muted">Demostración de variantes de <strong>List Group</strong>: básico, flush, horizontal, con badges, enlaces, items personalizados y control por JavaScript.</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) List group básico</h6>
+      <div class="example-box">
+        <ul class="list-group list-sample">
+          <li class="list-group-item">Elemento 1</li>
+          <li class="list-group-item">Elemento 2</li>
+          <li class="list-group-item">Elemento 3</li>
+        </ul>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;ul class="list-group"&gt;
+  &lt;li class="list-group-item"&gt;Elemento&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Links y botones</h6>
+      <div class="example-box">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="list-group">
+              <a href="#" class="list-group-item list-group-item-action active" aria-current="true">Link activo</a>
+              <a href="#" class="list-group-item list-group-item-action">Link 2</a>
+              <a href="#" class="list-group-item list-group-item-action">Link 3</a>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="list-group">
+              <button class="list-group-item list-group-item-action">Botón 1</button>
+              <button class="list-group-item list-group-item-action">Botón 2</button>
+              <button class="list-group-item list-group-item-action">Botón 3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;a href="#" class="list-group-item list-group-item-action"&gt;Link&lt;/a&gt;
+&lt;button class="list-group-item list-group-item-action"&gt;Botón&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Badges y contenido personalizado</h6>
+      <div class="example-box">
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fw-bold">Mensajes</div>
+              Mensajes recientes sin leer
+            </div>
+            <span class="badge bg-danger rounded-pill">4</span>
+          </li>
+
+          <li class="list-group-item">
+            <div class="d-flex w-100 justify-content-between">
+              <h6 class="mb-1">Tarea pendiente</h6>
+              <small class="text-muted">hace 2 días</small>
+            </div>
+            <p class="mb-1 text-muted small">Descripción breve de la tarea.</p>
+            <small class="text-muted">Detalles adicionales</small>
+          </li>
+        </ul>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;li class="list-group-item d-flex justify-content-between align-items-start"&gt;
+  &lt;div&gt;&lt;div class="fw-bold"&gt;Título&lt;/div&gt;Subtítulo&lt;/div&gt;
+  &lt;span class="badge rounded-pill bg-danger"&gt;3&lt;/span&gt;
+&lt;/li&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Flush / Horizontal</h6>
+      <div class="example-box">
+        <div class="mb-3">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Flush 1</li>
+            <li class="list-group-item">Flush 2</li>
+          </ul>
+        </div>
+
+        <div>
+          <ul class="list-group list-group-horizontal-md">
+            <li class="list-group-item">Horizontal 1</li>
+            <li class="list-group-item">Horizontal 2</li>
+            <li class="list-group-item">Horizontal 3</li>
+          </ul>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;ul class="list-group list-group-flush"&gt;...&lt;/ul&gt;
+&lt;ul class="list-group list-group-horizontal-md"&gt;...&lt;/ul&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">5) List group con checkbox / selección</h6>
+      <div class="example-box">
+        <ul class="list-group" id="selectableList">
+          <li class="list-group-item">
+            <div class="form-check">
+              <input class="form-check-input item-check" type="checkbox" value="" id="check1">
+              <label class="form-check-label" for="check1">Leer correos</label>
+            </div>
+          </li>
+          <li class="list-group-item">
+            <div class="form-check">
+              <input class="form-check-input item-check" type="checkbox" value="" id="check2">
+              <label class="form-check-label" for="check2">Entregar tarea</label>
+            </div>
+          </li>
+        </ul>
+
+        <div class="mt-2 list-action">
+          <button id="markAll" class="btn btn-sm btn-outline-primary">Marcar todo</button>
+          <button id="clearAll" class="btn btn-sm btn-outline-secondary">Limpiar</button>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;input class="form-check-input" type="checkbox"&gt; ...</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">6) Demo interactiva — agregar / filtrar / eliminar</h6>
+      <div class="example-box">
+        <div class="d-flex gap-2 mb-3">
+          <input id="lgInput" class="form-control form-control-sm" placeholder="Nuevo elemento...">
+          <button id="lgAdd" class="btn btn-sm btn-primary">Agregar</button>
+          <button id="lgClear" class="btn btn-sm btn-outline-danger">Eliminar seleccionados</button>
+        </div>
+
+        <div class="d-flex gap-2 mb-3">
+          <input id="lgSearch" class="form-control form-control-sm w-auto" placeholder="Filtrar...">
+          <button id="lgReset" class="btn btn-sm btn-outline-secondary">Limpiar filtro</button>
+        </div>
+
+        <ul class="list-group" id="demoList">
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Notificación del sistema</span>
+            <div>
+              <input class="form-check-input me-2 item-check" type="checkbox" aria-label="Seleccionar">
+              <button class="btn btn-sm btn-outline-secondary btn-close-item"><i class="bi bi-trash"></i></button>
+            </div>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Recordatorio: entrega</span>
+            <div>
+              <input class="form-check-input me-2 item-check" type="checkbox" aria-label="Seleccionar">
+              <button class="btn btn-sm btn-outline-secondary btn-close-item"><i class="bi bi-trash"></i></button>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <pre class="code-snippet"><code>// JS: agregar, filtrar, eliminar (demo)</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">7) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/components/list-group/" target="_blank" rel="noopener">Documentación oficial — List group</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · List Group — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Demo JS: agregar, filtrar, eliminar, marcar todo
+    (function(){
+      const demoList = document.getElementById('demoList');
+      const lgAdd = document.getElementById('lgAdd');
+      const lgInput = document.getElementById('lgInput');
+      const lgClear = document.getElementById('lgClear');
+      const lgSearch = document.getElementById('lgSearch');
+      const lgReset = document.getElementById('lgReset');
+      const markAll = document.getElementById('markAll');
+      const clearAll = document.getElementById('clearAll');
+
+      function createItem(text){
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        li.innerHTML = `
+          <span>${text}</span>
+          <div>
+            <input class="form-check-input me-2 item-check" type="checkbox" aria-label="Seleccionar">
+            <button class="btn btn-sm btn-outline-secondary btn-close-item"><i class="bi bi-trash"></i></button>
+          </div>`;
+        return li;
+      }
+
+      lgAdd?.addEventListener('click', function(){
+        const v = lgInput.value.trim();
+        if(!v) return;
+        demoList.appendChild(createItem(v));
+        lgInput.value = '';
+      });
+
+      lgInput?.addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ lgAdd.click(); }
+      });
+
+      demoList?.addEventListener('click', function(e){
+        if(e.target.closest('.btn-close-item')){
+          const li = e.target.closest('li');
+          li?.remove();
+        }
+      });
+
+      lgClear?.addEventListener('click', function(){
+        document.querySelectorAll('#demoList .item-check:checked').forEach(ch=>{
+          ch.closest('li')?.remove();
+        });
+      });
+
+      lgSearch?.addEventListener('input', function(){
+        const q = this.value.toLowerCase().trim();
+        document.querySelectorAll('#demoList li').forEach(li=>{
+          li.style.display = li.innerText.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      lgReset?.addEventListener('click', function(){
+        lgSearch.value = '';
+        lgSearch.dispatchEvent(new Event('input'));
+      });
+
+      markAll?.addEventListener('click', function(){
+        document.querySelectorAll('#selectableList .item-check').forEach(ch => ch.checked = true);
+      });
+
+      clearAll?.addEventListener('click', function(){
+        document.querySelectorAll('#selectableList .item-check').forEach(ch => ch.checked = false);
+      });
+    })();
+  </script>
+</body>
+</html>

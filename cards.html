@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Cards (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --muted:#6c757d; --brand:#0b6b31; --card-radius:10px; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:var(--muted); }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+
+    .card-demo { border-radius: var(--card-radius); }
+    .card-img-top { object-fit:cover; height:180px; }
+    .card-overlay { position:relative; overflow:hidden; }
+    .card-overlay .overlay { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.35)); display:flex; align-items:flex-end; padding:1rem; color:#fff; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Cards</h3>
+        <small>Ejemplos y patrones de tarjetas con Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-3">
+      <p class="label-muted">Tarjetas flexibles: headers, footers, imágenes, overlays, grupos y usos prácticos.</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Card básica</h6>
+      <div class="example-box">
+        <div class="card card-demo" style="width:100%;">
+          <div class="card-body">
+            <h5 class="card-title">Título de la tarjeta</h5>
+            <p class="card-text text-muted">Texto descriptivo que explica el contenido de la tarjeta.</p>
+            <a href="#" class="btn btn-primary btn-sm">Acción</a>
+            <a href="#" class="btn btn-outline-secondary btn-sm">Otra</a>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Card con imagen y overlay</h6>
+      <div class="example-box">
+        <div class="card card-overlay text-white">
+          <img src="images/chica.jpeg" class="card-img-top" alt="Imagen tarjeta">
+          <div class="overlay">
+            <h5 class="mb-1">Evento INCOS 2025</h5>
+            <p class="mb-0 small">Resumen breve sobre el evento y la fecha.</p>
+          </div>
+          
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="card card-overlay"&gt;
+  &lt;img src="..." class="card-img-top"&gt;
+  &lt;div class="overlay"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Card groups / card deck (alineación homogénea)</h6>
+      <div class="example-box">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/chica.jpeg" class="card-img-top" alt="">
+              <div class="card-body">
+                <h6 class="card-title">Card 1</h6>
+                <p class="card-text text-muted small">Descripción corta.</p>
+              </div>
+              <div class="card-footer">
+                <small class="text-muted">Actualizado hace 2 días</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/chica.jpeg" class="card-img-top" alt="">
+              <div class="card-body">
+                <h6 class="card-title">Card 2</h6>
+                <p class="card-text text-muted small">Descripción corta.</p>
+              </div>
+              <div class="card-footer">
+                <small class="text-muted">Actualizado hace 5 días</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/chica.jpeg" class="card-img-top" alt="">
+              <div class="card-body">
+                <h6 class="card-title">Card 3</h6>
+                <p class="card-text text-muted small">Descripción corta.</p>
+              </div>
+              <div class="card-footer">
+                <small class="text-muted">Actualizado hace 1 día</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="row"&gt;&lt;div class="col-md-4"&gt;&lt;div class="card h-100"&gt;...&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Card con lista integrada y acciones</h6>
+      <div class="example-box">
+        <div class="card" style="width: 18rem;">
+          <div class="card-header">Perfil</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center">Mensajes <span class="badge bg-primary rounded-pill">3</span></li>
+            <li class="list-group-item">Tareas pendientes</li>
+            <li class="list-group-item">Configuración</li>
+          </ul>
+          <div class="card-body">
+            <a href="#" class="card-link btn btn-sm btn-outline-primary">Ir al perfil</a>
+            <a href="#" class="card-link btn btn-sm btn-outline-secondary">Editar</a>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="card"&gt;&lt;div class="card-header"&gt;...&lt;/div&gt;&lt;ul class="list-group list-group-flush"&gt;...&lt;/ul&gt;&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">5) Card con collapse (contenido expandible)</h6>
+      <div class="example-box">
+        <div class="card">
+          <div class="card-body">
+            <h6 class="card-title">Preguntas frecuentes</h6>
+            <p class="card-text text-muted">Haz clic para ver la respuesta.</p>
+            <p>
+              <a class="btn btn-sm btn-outline-primary" data-bs-toggle="collapse" href="#faq1" role="button" aria-expanded="false" aria-controls="faq1">
+                Ver respuesta
+              </a>
+            </p>
+            <div class="collapse" id="faq1">
+              <div class="card card-body mt-2">
+                Respuesta detallada a la pregunta presentada.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;a data-bs-toggle="collapse" href="#id"&gt;Mostrar&lt;/a&gt;
+&lt;div class="collapse" id="id"&gt;...&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">6) Demo: añadir tarjeta dinámica</h6>
+      <div class="example-box">
+        <div class="d-flex gap-2 mb-3">
+          <input id="cardTitle" class="form-control form-control-sm" placeholder="Título tarjeta">
+          <button id="addCard" class="btn btn-sm btn-primary">Agregar tarjeta</button>
+        </div>
+        <div class="row g-3" id="cardGrid">
+          <!-- tarjetas existentes -->
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="images/chica.jpeg" class="card-img-top" alt="">
+              <div class="card-body"><h6 class="card-title">Ejemplo</h6><p class="text-muted small">Tarjeta de ejemplo.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>// JS: crear tarjeta y añadir al grid</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">7) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/components/card/" target="_blank" rel="noopener">Documentación oficial — Cards</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Cards — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Demo: agregar tarjeta al grid
+    document.getElementById('addCard')?.addEventListener('click', function(){
+      const title = (document.getElementById('cardTitle').value || '').trim();
+      const grid = document.getElementById('cardGrid');
+      if(!title) return;
+      const col = document.createElement('div');
+      col.className = 'col-md-4';
+      col.innerHTML = `
+        <div class="card h-100">
+          <img src="images/sample4.jpg" class="card-img-top" alt="">
+          <div class="card-body">
+            <h6 class="card-title">${title}</h6>
+            <p class="text-muted small">Creada dinámicamente.</p>
+          </div>
+        </div>`;
+      grid.appendChild(col);
+      document.getElementById('cardTitle').value = '';
+    });
+  </script>
+</body>
+</html>
+```// filepath: c:\Users\alejo\OneDrive\Desktop\TRABAJO DE 4TO

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Forms (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --muted:#6c757d; --brand:#0b6b31; --card-radius:10px; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:var(--muted); }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Forms</h3>
+        <small>Controles, layout y validación con Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-3">
+      <p class="label-muted">Ejemplos de formularios: básicos, inline, floating labels, grupos de inputs, validación y formularios usando la grid.</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Formulario básico</h6>
+      <div class="example-box">
+        <form id="basicForm">
+          <div class="mb-2">
+            <label class="form-label">Nombre completo</label>
+            <input type="text" class="form-control" name="name" placeholder="Ej. Ana Pérez" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" placeholder="correo@ejemplo.com" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Mensaje</label>
+            <textarea class="form-control" name="message" rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Enviar</button>
+        </form>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;input class="form-control" type="email" placeholder="correo@ejemplo.com" required&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Inline / Horizontal</h6>
+      <div class="example-box">
+        <form class="row g-2 align-items-center">
+          <div class="col-auto">
+            <label class="visually-hidden">Buscar</label>
+            <input type="search" class="form-control form-control-sm" placeholder="Buscar...">
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-sm btn-outline-primary" type="submit">Buscar</button>
+          </div>
+        </form>
+
+        <hr class="my-3">
+
+        <form>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label">Usuario</label>
+              <input class="form-control" type="text">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Contraseña</label>
+              <input class="form-control" type="password">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;form class="row g-2 align-items-center"&gt;...&lt;/form&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Floating labels</h6>
+      <div class="example-box">
+        <form>
+          <div class="form-floating mb-2">
+            <input type="email" class="form-control" id="floatingEmail" placeholder="correo@ejemplo.com">
+            <label for="floatingEmail">Email</label>
+          </div>
+          <div class="form-floating mb-2">
+            <input type="password" class="form-control" id="floatingPassword" placeholder="Contraseña">
+            <label for="floatingPassword">Contraseña</label>
+          </div>
+          <button class="btn btn-primary btn-sm">Ingresar</button>
+        </form>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="form-floating"&gt;&lt;input ...&gt;&lt;label&gt;...&lt;/label&gt;&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Input groups</h6>
+      <div class="example-box">
+        <div class="mb-2">
+          <label class="form-label">Precio</label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input class="form-control" type="number" min="0" step="0.01">
+            <span class="input-group-text">.00</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label">Username</label>
+          <div class="input-group">
+            <span class="input-group-text">@</span>
+            <input class="form-control" type="text" placeholder="usuario">
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;div class="input-group"&gt;&lt;span class="input-group-text"&gt;@&lt;/span&gt;&lt;input class="form-control"&gt;&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">5) Controles especiales</h6>
+      <div class="example-box">
+        <div class="mb-2">
+          <label class="form-label">Select</label>
+          <select class="form-select">
+            <option selected>Seleccione...</option>
+            <option>Opción 1</option>
+            <option>Opción 2</option>
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label d-block">Checkbox / Radio</label>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="c1">
+            <label class="form-check-label" for="c1">Recordarme</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="r" id="r1" checked>
+            <label class="form-check-label" for="r1">Opción A</label>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Archivo</label>
+          <input class="form-control" type="file">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Rango</label>
+          <input type="range" class="form-range" min="0" max="100" id="rng">
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>&lt;input class="form-control" type="file"&gt;
+&lt;input class="form-range" type="range"&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">6) Validación de formulario (Bootstrap)</h6>
+      <div class="example-box">
+        <form id="validatedForm" class="needs-validation" novalidate>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" name="vname" required>
+              <div class="invalid-feedback">El nombre es obligatorio.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" name="vemail" required>
+              <div class="invalid-feedback">Introduce un email válido.</div>
+            </div>
+          </div>
+
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary btn-sm" type="submit">Enviar</button>
+            <button class="btn btn-outline-secondary btn-sm" type="button" id="resetValidation">Restablecer</button>
+          </div>
+        </form>
+
+        <div id="validMsg" class="mt-3" style="display:none;">
+          <div class="alert alert-success py-2">Formulario validado (demo).</div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>// ejemplo: usar checkValidity() y añadir clase .was-validated</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">7) Ejemplo práctico: formulario en tarjeta con submit simulado</h6>
+      <div class="example-box">
+        <div class="card">
+          <div class="card-body">
+            <form id="signupForm" class="row g-2">
+              <div class="col-md-6">
+                <label class="form-label">Nombre</label>
+                <input class="form-control" name="name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input class="form-control" type="email" name="email" required>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-success btn-sm" type="submit"><i class="bi bi-send"></i> Registrarse</button>
+                <button class="btn btn-outline-secondary btn-sm" type="button" id="signupReset">Limpiar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <pre class="code-snippet"><code>// JS: prevenir envío y simular petición</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">8) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/forms/overview/" target="_blank" rel="noopener">Documentación oficial — Forms</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Forms — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Enviar demo básico: prevenir recarga y mostrar alerta breve
+    document.getElementById('basicForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Formulario enviado (demo).');
+    });
+
+    // Validación con Bootstrap
+    (function(){
+      const form = document.getElementById('validatedForm');
+      const validMsg = document.getElementById('validMsg');
+      document.getElementById('resetValidation')?.addEventListener('click', function(){
+        form.classList.remove('was-validated');
+        validMsg.style.display = 'none';
+      });
+      form?.addEventListener('submit', function(e){
+        e.preventDefault();
+        if(!form.checkValidity()){
+          form.classList.add('was-validated');
+          validMsg.style.display = 'none';
+          return;
+        }
+        form.classList.add('was-validated');
+        validMsg.style.display = '';
+        // simular petición
+        setTimeout(()=> validMsg.querySelector('.alert')?.classList.add('show'), 200);
+      });
+    })();
+
+    // Simular submit del signup
+    document.getElementById('signupForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Enviando...';
+      setTimeout(()=>{
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-send"></i> Registrarse';
+        alert('Registro simulado completado.');
+        this.reset();
+      }, 900);
+    });
+    document.getElementById('signupReset')?.addEventListener('click', function(){
+      document.getElementById('signupForm')?.reset();
+    });
+  </script>
+</body>
+</html>

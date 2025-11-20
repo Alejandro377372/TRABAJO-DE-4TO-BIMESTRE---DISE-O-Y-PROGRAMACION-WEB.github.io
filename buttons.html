@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Actividad — Buttons (Bootstrap)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    :root{ --brand:#0d6efd; --muted:#6c757d; }
+    body{ font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial; background:#f6f8fa; color:#0b1220; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .page-header{ background:linear-gradient(90deg,#0b3a1e,#0b6b31); color:#fff; padding:1rem 0; }
+    .example-box{ border-radius:8px; padding:1rem; background:#fff; border:1px solid rgba(11,18,32,0.04); box-shadow:0 6px 18px rgba(11,18,32,0.03); margin-bottom:1rem; }
+    pre.code-snippet{ background:#0b1220; color:#d1d5db; padding:.75rem; border-radius:6px; overflow:auto; font-size:.9rem; }
+    .label-muted{ color:#6b7280; font-size:.95rem; }
+    .container-max{ max-width:1200px; }
+    footer.small-footer{ padding:1rem 0; color:#6b7280; text-align:center; font-size:.9rem; }
+
+    .btn-icon { display:inline-flex; align-items:center; gap:.5rem; }
+    .btn-square { width:40px; height:40px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:.5rem; }
+  </style>
+</head>
+<body>
+
+  <header class="page-header mb-4">
+    <div class="container container-max d-flex justify-content-between align-items-center">
+      <div>
+        <h3 class="mb-0">Actividad — Buttons</h3>
+        <small>Variantes y patrones de uso de botones en Bootstrap 5</small>
+      </div>
+      <div>
+        <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left"></i> Volver</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <section class="mb-4">
+      <p class="label-muted">Demostración de estilos, tamaños, outline, grupos, botones con iconos, toggle buttons, dropdowns y un ejemplo de "loading".</p>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">1) Variantes básicas</h6>
+      <div class="example-box d-flex flex-wrap gap-2 align-items-center">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-warning">Warning</button>
+        <button class="btn btn-info">Info</button>
+        <button class="btn btn-light">Light</button>
+        <button class="btn btn-dark">Dark</button>
+      </div>
+      <pre class="code-snippet"><code>&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">2) Outline / Tamaños / Bloque</h6>
+      <div class="example-box d-flex flex-column gap-2">
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-outline-primary btn-sm">Outline sm</button>
+          <button class="btn btn-outline-primary">Outline default</button>
+          <button class="btn btn-outline-primary btn-lg">Outline lg</button>
+        </div>
+
+        <div class="d-flex gap-2 mt-2">
+          <button class="btn btn-primary btn-lg w-100">Bloque (w-100)</button>
+        </div>
+      </div>
+      <pre class="code-snippet"><code>&lt;button class="btn btn-outline-primary btn-sm"&gt;...&lt;/button&gt;
+&lt;button class="btn btn-primary btn-lg w-100"&gt;Bloque&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">3) Botones con iconos / cuadrados</h6>
+      <div class="example-box d-flex gap-2 flex-wrap align-items-center">
+        <button class="btn btn-primary btn-icon"><i class="bi bi-check2-circle"></i> Aceptar</button>
+        <button class="btn btn-outline-secondary btn-icon"><i class="bi bi-pencil"></i> Editar</button>
+        <button class="btn btn-danger btn-square"><i class="bi bi-trash"></i></button>
+        <a class="btn btn-success btn-square" href="#" role="button"><i class="bi bi-download"></i></a>
+      </div>
+      <pre class="code-snippet"><code>&lt;button class="btn btn-primary btn-icon"&gt;&lt;i class="bi bi-check2-circle"&gt;&lt;/i&gt; Aceptar&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">4) Toggle / Active / Disabled</h6>
+      <div class="example-box d-flex gap-2 align-items-center">
+        <button class="btn btn-outline-primary" data-bs-toggle="button" aria-pressed="false">Toggle</button>
+        <button class="btn btn-primary active" aria-pressed="true">Active</button>
+        <button class="btn btn-secondary" disabled>Disabled</button>
+      </div>
+      <pre class="code-snippet"><code>&lt;button class="btn" data-bs-toggle="button"&gt;Toggle&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">5) Button groups / Toolbar / Dropdown</h6>
+      <div class="example-box">
+        <div class="btn-toolbar mb-3" role="toolbar" aria-label="Toolbar example">
+          <div class="btn-group me-2" role="group" aria-label="First group">
+            <button class="btn btn-outline-primary">1</button>
+            <button class="btn btn-outline-primary">2</button>
+            <button class="btn btn-outline-primary">3</button>
+          </div>
+          <div class="btn-group me-2" role="group">
+            <button class="btn btn-outline-success">A</button>
+            <button class="btn btn-outline-success">B</button>
+          </div>
+
+          <div class="btn-group" role="group">
+            <button id="btnGroupDrop" type="button" class="btn btn-outline-dark dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Opciones</button>
+            <ul class="dropdown-menu" aria-labelledby="btnGroupDrop">
+              <li><a class="dropdown-item" href="#">Acción 1</a></li>
+              <li><a class="dropdown-item" href="#">Acción 2</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <div class="btn-group" role="group" aria-label="Radio group">
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+            <label class="btn btn-outline-primary" for="btnradio1">Left</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio2">Middle</label>
+
+            <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio3">Right</label>
+          </div>
+        </div>
+      </div>
+      <pre class="code-snippet"><code>&lt;div class="btn-group"&gt;...&lt;/div&gt;
+&lt;button class="btn dropdown-toggle" data-bs-toggle="dropdown"&gt;...&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="mb-4">
+      <h6 class="mb-3">6) Ejemplo práctico: botón "loading"</h6>
+      <div class="example-box d-flex gap-2 align-items-center">
+        <button id="loadBtn" class="btn btn-primary">
+          <span id="loadText">Enviar</span>
+          <span id="loadSpinner" class="spinner-border spinner-border-sm ms-2 visually-hidden" role="status" aria-hidden="true"></span>
+        </button>
+        <button id="resetBtn" class="btn btn-outline-secondary">Restablecer</button>
+      </div>
+      <pre class="code-snippet"><code>// JS simple: mostrar spinner y deshabilitar botón por 1.5s</code></pre>
+    </section>
+
+    <section>
+      <h6 class="mb-2">7) Recursos</h6>
+      <ul>
+        <li><a href="https://getbootstrap.com/docs/5.3/components/buttons/" target="_blank" rel="noopener">Documentación oficial — Buttons</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="small-footer">
+    &copy; 2025 — Actividad · Buttons — Página creada por Alejandro Marcelo Laura Arandia
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // loading demo
+    const loadBtn = document.getElementById('loadBtn');
+    const loadText = document.getElementById('loadText');
+    const loadSpinner = document.getElementById('loadSpinner');
+    const resetBtn = document.getElementById('resetBtn');
+
+    loadBtn?.addEventListener('click', function(){
+      loadBtn.disabled = true;
+      loadSpinner.classList.remove('visually-hidden');
+      loadText.textContent = 'Procesando...';
+      setTimeout(()=> {
+        loadSpinner.classList.add('visually-hidden');
+        loadText.textContent = 'Enviado';
+        resetBtn.disabled = false;
+      }, 1500);
+    });
+
+    resetBtn?.addEventListener('click', function(){
+      loadBtn.disabled = false;
+      loadSpinner.classList.add('visually-hidden');
+      loadText.textContent = 'Enviar';
+      resetBtn.disabled = true;
+    });
+
+    // activar tooltips si se necesitan
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>{
+      new bootstrap.Tooltip(el);
+    });
+  </script>
+</body>
+</html>
+```//
